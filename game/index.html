@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwing Post — Dawn Mail Run</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="720"></canvas>
+
+  <section id="menu" class="overlay">
+    <div class="panel menu-panel">
+      <p class="kicker">✉ &nbsp;Kestrel Isle Airmail Co. · first light departure</p>
+      <h1>EMBERWING<br><span>POST</span></h1>
+      <p class="sub">The dawn mail run</p>
+      <p class="story">Thread the twelve amber beacon rings around Kestrel Isle,
+        then bring the little mailplane home to Runway 36 before the fuel
+        gauge — and the morning — runs out.</p>
+      <div class="diffs" role="group" aria-label="Difficulty">
+        <button class="diff" data-diff="breeze">🌤 Breeze<small>wide rings · full tank</small></button>
+        <button class="diff sel" data-diff="trade">🌬 Tradewind<small>crosswind · standard</small></button>
+        <button class="diff" data-diff="gale">⛈ Gale<small>narrow rings · lean tank</small></button>
+      </div>
+      <button id="start-btn">▶ &nbsp;Take off</button>
+      <div class="controls">
+        <span><b>Mouse</b> steer</span><span><b>←→↑↓</b> bank &amp; pitch</span>
+        <span><b>W / S</b> throttle</span><span><b>A / D</b> rudder</span>
+        <span><b>Shift</b> boost</span><span><b>Space</b> brake</span>
+        <span><b>C</b> cockpit</span><span><b>P</b> pause</span><span><b>M</b> mute</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="overlay hidden">
+    <div class="panel end-panel">
+      <p class="kicker" id="end-kicker">Kestrel Isle Airmail Co.</p>
+      <h2 id="end-title">MAIL DELIVERED</h2>
+      <p class="story" id="end-story"></p>
+      <div class="pips" id="end-pips" aria-label="Beacon rings flown"></div>
+      <div class="stats" id="end-stats"></div>
+      <button id="again-btn">↻ &nbsp;Fly again</button>
+      <button id="menu-btn" class="ghost">Back to the hangar</button>
+    </div>
+  </section>
+
+  <div id="toast" class="hidden"></div>
+  <div id="paused" class="hidden">⏸ PAUSED — press P to resume</div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* Emberwing Post — hangar-poster UI over the live dawn scene. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #10182b; overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif; }
+#stage { position: relative; width: 100vw; height: 100vh; }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+
+.overlay { position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: flex-start; padding-left: 4.5%; z-index: 5; }
+.panel { width: 470px; max-width: 92vw; color: #fff7e8;
+  background: linear-gradient(160deg, rgba(16,24,48,.88), rgba(38,26,44,.86));
+  border: 1px solid rgba(255,196,110,.55); border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18);
+  padding: 30px 36px 26px; backdrop-filter: blur(3px); }
+.kicker { font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 12px;
+  letter-spacing: 2.6px; text-transform: uppercase; color: #ffc46e; }
+h1 { font-size: 51px; line-height: .98; letter-spacing: 2px; margin-top: 10px;
+  color: #fff3da; text-shadow: 0 3px 0 #b3541e, 0 8px 26px rgba(0,0,0,.5); }
+h1 span { color: #ffb347; letter-spacing: 14px; }
+.sub { font-style: italic; font-size: 21px; color: #ffd9a0; margin: 6px 0 12px; }
+.story { font-size: 15.5px; line-height: 1.55; color: #f3e7d3; }
+.diffs { display: flex; gap: 8px; margin: 18px 0 14px; }
+.diff { flex: 1; cursor: pointer; border-radius: 12px; padding: 10px 4px;
+  border: 1px solid rgba(255,196,110,.4); background: rgba(255,255,255,.06);
+  color: #ffe9c4; font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 14px; font-weight: 700; }
+.diff small { display: block; font-weight: 400; font-size: 10.5px;
+  color: #d8c9ae; margin-top: 3px; }
+.diff.sel { background: linear-gradient(180deg, #ff9d45, #e06a1f);
+  color: #fff8ec; border-color: #ffd9a0; box-shadow: 0 6px 18px rgba(224,106,31,.45); }
+.diff.sel small { color: #ffe3bd; }
+#start-btn, #again-btn { width: 100%; cursor: pointer; border: 0; border-radius: 13px;
+  padding: 15px; font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 20px; font-weight: 800; letter-spacing: 1.5px; color: #2a1608;
+  background: linear-gradient(180deg, #ffd98a, #ff9d45);
+  box-shadow: 0 10px 26px rgba(255,157,69,.4), inset 0 1px 0 #fff6; }
+#start-btn:hover, #again-btn:hover { filter: brightness(1.07); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px;
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 12px; color: #cfc0a4; }
+.controls b { color: #ffc46e; }
+
+.end-panel { text-align: center; }
+.end-panel h2 { font-size: 46px; letter-spacing: 2px; margin: 10px 0 8px;
+  color: #fff3da; text-shadow: 0 3px 0 #b3541e, 0 8px 26px rgba(0,0,0,.5); }
+.pips { display: flex; justify-content: center; gap: 7px; margin-top: 16px; }
+.pips i { width: 15px; height: 15px; border-radius: 50%;
+  border: 2.5px solid rgba(255,196,110,.4); }
+.pips i.done { border-color: #ffb347; background: radial-gradient(circle, #ffe9c4 0 34%, #ff9d45 40% 100%);
+  box-shadow: 0 0 10px rgba(255,157,69,.8); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 14px 0 18px; }
+.stat { background: rgba(255,255,255,.07); border: 1px solid rgba(255,196,110,.35);
+  border-radius: 12px; padding: 10px 6px; }
+.stat b { display: block; font-size: 25px; color: #ffc46e;
+  font-family: "Trebuchet MS", Verdana, sans-serif; }
+.stat span { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase;
+  color: #d8c9ae; font-family: "Trebuchet MS", Verdana, sans-serif; }
+.ghost { width: 100%; margin-top: 9px; cursor: pointer; border-radius: 13px;
+  padding: 11px; background: transparent; color: #ffe9c4;
+  border: 1px solid rgba(255,196,110,.5);
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 15px; font-weight: 700; }
+
+#toast { position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
+  z-index: 6; padding: 10px 26px; border-radius: 999px; pointer-events: none;
+  background: rgba(16,24,48,.82); border: 1px solid rgba(255,196,110,.7);
+  color: #ffe9c4; font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 19px; font-weight: 800; letter-spacing: 1px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+#paused { position: absolute; top: 44%; left: 50%; transform: translate(-50%,-50%);
+  z-index: 6; padding: 14px 34px; border-radius: 14px;
+  background: rgba(16,24,48,.88); border: 1px solid rgba(255,196,110,.7);
+  color: #ffe9c4; font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 22px; font-weight: 800; letter-spacing: 2px; }
